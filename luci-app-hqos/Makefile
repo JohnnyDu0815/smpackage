@@ -1,6 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-hqos
+PKG_FLAGS:=nonshared
 PKG_LICENSE:=GPL-2.0-only
 PKG_MAINTAINER:=lean <chenlin@fnnas.com>
 
