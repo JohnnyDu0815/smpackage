@@ -1,14 +1,14 @@
-# SPDX-License-Identifier: GPL-2.0-only
 include $(TOPDIR)/rules.mk
 
-PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
-PKG_LICENSE:=GPL-2.0-only
+PKG_NAME:=luci-app-design-config
 
-LUCI_TITLE:=Design Theme Configuration
-LUCI_DEPENDS:=+luci-theme-design
+PKG_MAINTAINER:=gngpp <gngppz@gmail.com>
+
+LUCI_TITLE:=LuCI page for Design Config
 LUCI_PKGARCH:=all
+LUCI_DEPENDS:=+luci-compat
 
-define Package/luci-app-design-config/conffiles
+define Package/$(PKG_NAME)/conffiles
 /etc/config/design
 endef
 
