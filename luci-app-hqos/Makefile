@@ -19,7 +19,7 @@ LUCI_DEPENDS+=$(addprefix +,$(HQOS_CPU_DEPS))
 endif
 
 ifneq ($(shell grep -q '^define KernelPackage/airoha-an7581-ppe$$' $(TOPDIR)/package/kernel/linux/modules/netdevices.mk && echo y),)
-LUCI_DEPENDS+=+TARGET_airoha_an7581:kmod-airoha-an7581-ppe
+LUCI_DEPENDS+=+TARGET_airoha_an7581:kmod-airoha-an7581-ppe +TARGET_airoha_an7583&&LINUX_5_4:kmod-airoha-an7581-ppe
 endif
 
 ifneq ($(wildcard $(TOPDIR)/package/qca/qca-nss-ppe-12/Makefile),)
