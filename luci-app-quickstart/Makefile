@@ -6,12 +6,14 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=LuCI support for quickstart 
-LUCI_DEPENDS:=+quickstart +luci-app-ttyd
+LUCI_DEPENDS:=+quickstart +luci-app-store
+LUCI_EXTRA_DEPENDS:=quickstart (>=0.19.4-1)
 LUCI_PKGARCH:=all
 
 # PKG_RELEASE MUST be empty for luci.mk
 
 ifeq ($(CONFIG_USE_APK),y)
+LUCI_EXTRA_DEPENDS:=quickstart (>=0.19.4-r1)
 endif
 
 LUCI_MINIFY_CSS:=0
