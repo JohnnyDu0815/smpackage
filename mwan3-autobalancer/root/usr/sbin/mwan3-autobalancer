@@ -99,13 +99,16 @@ function run() {
 
 	// hotplug wakeup daemon after rebuild of mwan3 chains
 	let conn = connect();
+	// rpcd adds ubus_rpc_session to every ubus method call; declare it,
+	// otherwise ucode rejects the call with UBUS_STATUS_INVALID_ARGUMENT.
+	let rpc_args = { ubus_rpc_session: 'string' };
 	conn.publish('mwan3_autobalancer', {
-		poke:   { call: req => { timer.set(3000); return 0; }, args: {} },
+		poke:   { call: req => { timer.set(3000); return 0; }, args: rpc_args },
 		status: { call: req => ({
 			observe: cfg.observe, policy: cfg.policy, interval: cfg.interval,
 			total: cfg.total, hyst: cfg.hyst, summary: last_summary,
 			error: last_note, last_apply, apply_count, rules: last_info
-		}), args: {} }
+		}), args: rpc_args }
 	});
 
 	const reload = () => {

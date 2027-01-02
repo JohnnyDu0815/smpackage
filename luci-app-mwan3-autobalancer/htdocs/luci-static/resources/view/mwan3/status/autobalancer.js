@@ -62,16 +62,32 @@ function renderOverview(data) {
 		]));
 	}
 
-	nodes.push(components.kvBlock([
-		[ _('Mode'), data.observe ? _('Observe only') : _('Active') ],
-		[ _('Policy'), components.text(data.policy || '-') ],
-		[ _('Interval'), data.interval != null ? data.interval + ' s' : '-' ],
-		[ _('Total weight'), data.total != null ? String(data.total) : '-' ],
-		[ _('Hysteresis'), data.hyst != null ? Number(data.hyst).toFixed(2) : '-' ],
-		[ _('Last apply'), fmtTime(data.last_apply) ],
-		[ _('Applied count'), data.apply_count != null ? String(data.apply_count) : '-' ],
-		[ _('Last decision'), components.mono(data.summary || '-') ]
-	]));
+	var statusTable = new ui.Table(
+		[ _('Parameter'), _('Value') ],
+		{
+			id: 'ab-status',
+			sortable: false,
+			classes: 'table'
+		},
+		components.emptyHint(_('No data'))
+	);
+
+	statusTable.update([
+		[
+			components.text(_('Mode')),
+			components.statusText(data.observe ? _('Observe only') : _('Active'),
+				data.observe ? 'warning' : 'success', true)
+		],
+		[ components.text(_('Policy')), components.text(data.policy || '-') ],
+		[ components.text(_('Interval')), components.text(data.interval != null ? data.interval + ' s' : '-') ],
+		[ components.text(_('Total weight')), components.text(data.total != null ? String(data.total) : '-') ],
+		[ components.text(_('Hysteresis')), components.text(data.hyst != null ? Number(data.hyst).toFixed(2) : '-') ],
+		[ components.text(_('Last apply')), components.text(fmtTime(data.last_apply)) ],
+		[ components.text(_('Applied count')), components.text(data.apply_count != null ? String(data.apply_count) : '-') ],
+		[ components.text(_('Last decision')), components.mono(data.summary || '-') ]
+	]);
+
+	nodes.push(statusTable.render());
 
 	return E('div', {}, nodes);
 }

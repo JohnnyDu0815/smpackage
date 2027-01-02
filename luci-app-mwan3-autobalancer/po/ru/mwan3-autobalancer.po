@@ -56,6 +56,12 @@ msgstr "Не удалось перезапустить mwan3-autobalancer: %s"
 msgid "Status"
 msgstr "Состояние"
 
+msgid "Parameter"
+msgstr "Параметр"
+
+msgid "Value"
+msgstr "Значение"
+
 msgid "Rules"
 msgstr "Правила"
 

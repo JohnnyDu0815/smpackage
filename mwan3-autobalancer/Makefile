@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mwan3-autobalancer
 PKG_VERSION:=0.0.1
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 PKG_MAINTAINER:=Konstantine Shevlakov <shevlakov@132lan.ru>
 
 include $(INCLUDE_DIR)/package.mk
@@ -45,4 +45,3 @@ define Package/$(PKG_NAME)-nft/install
 endef
 
 $(eval $(call BuildPackage,$(PKG_NAME)-nft))
-
